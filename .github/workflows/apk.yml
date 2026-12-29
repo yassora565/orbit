@@ -1,7 +1,7 @@
 {"name":"apk","on":["push","workflow_dispatch"],"jobs":{"build":{"runs-on":"ubuntu-latest","steps":[
 {"uses":"actions/checkout@v4"},
-{"run":"unzip -o orbit.zip"},
-{"run":"sed -i 's/glance.appwidget.action.actionStartActivity/glance.action.actionStartActivity/' app/src/main/java/com/orbit/Widget.kt"},
+{"run":"unzip -o \"$(ls -S *.zip | head -n 1)\""},
+{"run":"test -f app/src/main/java/com/orbit/Wallpaper.kt"},
 {"uses":"actions/setup-java@v4","with":{"distribution":"temurin","java-version":"17"}},
 {"uses":"gradle/actions/setup-gradle@v4","with":{"gradle-version":"8.9"}},
 {"run":"gradle assembleDebug"},
